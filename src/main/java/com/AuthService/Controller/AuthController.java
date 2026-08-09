@@ -1,5 +1,7 @@
 package com.AuthService.Controller;
 
+import com.AuthService.dto.LoginRequest;
+import com.AuthService.dto.LoginResponse;
 import com.AuthService.dto.RegisterRequest;
 import com.AuthService.services.AuthService;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +20,12 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<String> registerUser(@RequestBody RegisterRequest request){
-        return new ResponseEntity<>(authService.register(request), HttpStatus.OK);
+        return new ResponseEntity<>(authService.register(request), HttpStatus.CREATED);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> loginUser(@RequestBody LoginRequest request){
+        return new ResponseEntity<>(authService.login(request), HttpStatus.OK);
     }
 
 }
